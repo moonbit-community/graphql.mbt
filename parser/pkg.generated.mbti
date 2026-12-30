@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/graphql/parser"
 
 import {
@@ -17,9 +17,10 @@ pub fn parse_schema(String) -> SchemaDocument raise ParseError
 pub fn tokenize(String) -> Array[Token] raise ParseError
 
 // Errors
+#derive(Eq)
 pub(all) suberror ParseError {
   GraphQLParseError(String, Pos)
-} derive(Eq)
+}
 pub fn ParseError::equal(Self, Self) -> Bool
 pub fn ParseError::not_equal(Self, Self) -> Bool
 pub fn ParseError::output(Self, &Logger) -> Unit
@@ -27,15 +28,17 @@ pub fn ParseError::to_string(Self) -> String
 pub impl Show for ParseError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct Directive {
   position : Pos
   name : String
   arguments : Array[(String, Value)]
-} derive(Eq, @debug.Debug)
+}
 pub fn Directive::equal(Self, Self) -> Bool
 pub fn Directive::not_equal(Self, Self) -> Bool
 pub fn Directive::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DirectiveDefinition {
   position : Pos
   description : String?
@@ -43,11 +46,12 @@ pub(all) struct DirectiveDefinition {
   arguments : Array[InputValue]
   repeatable : Bool
   locations : Array[DirectiveLocation]
-} derive(Eq, @debug.Debug)
+}
 pub fn DirectiveDefinition::equal(Self, Self) -> Bool
 pub fn DirectiveDefinition::not_equal(Self, Self) -> Bool
 pub fn DirectiveDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DirectiveLocation {
   LocationQuery
   LocationMutation
@@ -68,7 +72,7 @@ pub(all) enum DirectiveLocation {
   LocationInputObject
   LocationInputFieldDefinition
   LocationVariableDefinition
-} derive(Eq, @debug.Debug)
+}
 pub fn DirectiveLocation::as_string(Self) -> String
 pub fn DirectiveLocation::equal(Self, Self) -> Bool
 pub fn DirectiveLocation::is_query(Self) -> Bool
@@ -76,37 +80,41 @@ pub fn DirectiveLocation::is_schema(Self) -> Bool
 pub fn DirectiveLocation::not_equal(Self, Self) -> Bool
 pub fn DirectiveLocation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct EnumType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
   values : Array[EnumValue]
-} derive(Eq, @debug.Debug)
+}
 pub fn EnumType::equal(Self, Self) -> Bool
 pub fn EnumType::not_equal(Self, Self) -> Bool
 pub fn EnumType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct EnumTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
   values : Array[EnumValue]
-} derive(Eq, @debug.Debug)
+}
 pub fn EnumTypeExtension::equal(Self, Self) -> Bool
 pub fn EnumTypeExtension::not_equal(Self, Self) -> Bool
 pub fn EnumTypeExtension::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct EnumValue {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
-} derive(Eq, @debug.Debug)
+}
 pub fn EnumValue::equal(Self, Self) -> Bool
 pub fn EnumValue::not_equal(Self, Self) -> Bool
 pub fn EnumValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Field {
   position : Pos
   field_alias : String?
@@ -114,71 +122,78 @@ pub(all) struct Field {
   arguments : Array[(String, Value)]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, @debug.Debug)
+}
 pub fn Field::equal(Self, Self) -> Bool
 pub fn Field::not_equal(Self, Self) -> Bool
 pub fn Field::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FragmentDefinition {
   position : Pos
   name : String
   type_condition : TypeCondition
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, @debug.Debug)
+}
 pub fn FragmentDefinition::equal(Self, Self) -> Bool
 pub fn FragmentDefinition::not_equal(Self, Self) -> Bool
 pub fn FragmentDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FragmentSpread {
   position : Pos
   fragment_name : String
   directives : Array[Directive]
-} derive(Eq, @debug.Debug)
+}
 pub fn FragmentSpread::equal(Self, Self) -> Bool
 pub fn FragmentSpread::not_equal(Self, Self) -> Bool
 pub fn FragmentSpread::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum GqlType {
   NamedType(String)
   ListType(GqlType)
   NonNullType(GqlType)
-} derive(Eq, @debug.Debug)
+}
 pub fn GqlType::equal(Self, Self) -> Bool
 pub fn GqlType::not_equal(Self, Self) -> Bool
 pub fn GqlType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InlineFragment {
   position : Pos
   type_condition : TypeCondition?
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, @debug.Debug)
+}
 pub fn InlineFragment::equal(Self, Self) -> Bool
 pub fn InlineFragment::not_equal(Self, Self) -> Bool
 pub fn InlineFragment::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InputObjectType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
   fields : Array[InputValue]
-} derive(Eq, @debug.Debug)
+}
 pub fn InputObjectType::equal(Self, Self) -> Bool
 pub fn InputObjectType::not_equal(Self, Self) -> Bool
 pub fn InputObjectType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InputObjectTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
   fields : Array[InputValue]
-} derive(Eq, @debug.Debug)
+}
 pub fn InputObjectTypeExtension::equal(Self, Self) -> Bool
 pub fn InputObjectTypeExtension::not_equal(Self, Self) -> Bool
 pub fn InputObjectTypeExtension::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InputValue {
   position : Pos
   description : String?
@@ -186,11 +201,12 @@ pub(all) struct InputValue {
   value_type : GqlType
   default_value : Value?
   directives : Array[Directive]
-} derive(Eq, @debug.Debug)
+}
 pub fn InputValue::equal(Self, Self) -> Bool
 pub fn InputValue::not_equal(Self, Self) -> Bool
 pub fn InputValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InterfaceType {
   position : Pos
   description : String?
@@ -198,41 +214,45 @@ pub(all) struct InterfaceType {
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, @debug.Debug)
+}
 pub fn InterfaceType::equal(Self, Self) -> Bool
 pub fn InterfaceType::not_equal(Self, Self) -> Bool
 pub fn InterfaceType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct InterfaceTypeExtension {
   position : Pos
   name : String
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, @debug.Debug)
+}
 pub fn InterfaceTypeExtension::equal(Self, Self) -> Bool
 pub fn InterfaceTypeExtension::not_equal(Self, Self) -> Bool
 pub fn InterfaceTypeExtension::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Mutation {
   position : Pos
   name : String?
   variable_definitions : Array[VariableDefinition]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, @debug.Debug)
+}
 pub fn Mutation::equal(Self, Self) -> Bool
 pub fn Mutation::not_equal(Self, Self) -> Bool
 pub fn Mutation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Number {
   value : Int64
-} derive(Eq, @debug.Debug)
+}
 pub fn Number::as_int64(Self) -> Int64
 pub fn Number::equal(Self, Self) -> Bool
 pub fn Number::not_equal(Self, Self) -> Bool
 pub fn Number::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ObjectType {
   position : Pos
   description : String?
@@ -240,62 +260,68 @@ pub(all) struct ObjectType {
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, @debug.Debug)
+}
 pub fn ObjectType::equal(Self, Self) -> Bool
 pub fn ObjectType::not_equal(Self, Self) -> Bool
 pub fn ObjectType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ObjectTypeExtension {
   position : Pos
   name : String
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, @debug.Debug)
+}
 pub fn ObjectTypeExtension::equal(Self, Self) -> Bool
 pub fn ObjectTypeExtension::not_equal(Self, Self) -> Bool
 pub fn ObjectTypeExtension::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OperationDefinition {
   SelectionSetOperation(SelectionSet)
   QueryOperation(Query)
   MutationOperation(Mutation)
   SubscriptionOperation(Subscription)
-} derive(Eq, @debug.Debug)
+}
 pub fn OperationDefinition::equal(Self, Self) -> Bool
 pub fn OperationDefinition::not_equal(Self, Self) -> Bool
 pub fn OperationDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Pos {
   line : Int32
   column : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Pos::equal(Self, Self) -> Bool
 pub fn Pos::not_equal(Self, Self) -> Bool
 pub fn Pos::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Query {
   position : Pos
   name : String?
   variable_definitions : Array[VariableDefinition]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, @debug.Debug)
+}
 pub fn Query::equal(Self, Self) -> Bool
 pub fn Query::not_equal(Self, Self) -> Bool
 pub fn Query::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum QueryDefinition {
   OperationDefinition(OperationDefinition)
   FragmentDefinition(FragmentDefinition)
-} derive(Eq, @debug.Debug)
+}
 pub fn QueryDefinition::equal(Self, Self) -> Bool
 pub fn QueryDefinition::not_equal(Self, Self) -> Bool
 pub fn QueryDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct QueryDocument {
   definitions : Array[QueryDefinition]
-} derive(Eq, @debug.Debug)
+}
 pub fn QueryDocument::equal(Self, Self) -> Bool
 pub fn QueryDocument::format(Self, style? : Style) -> String
 pub fn QueryDocument::not_equal(Self, Self) -> Bool
@@ -304,49 +330,54 @@ pub fn QueryDocument::to_repr(Self) -> @debug.Repr
 pub fn QueryDocument::to_string(Self) -> String
 pub impl Show for QueryDocument
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ScalarType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
-} derive(Eq, @debug.Debug)
+}
 pub fn ScalarType::equal(Self, Self) -> Bool
 pub fn ScalarType::not_equal(Self, Self) -> Bool
 pub fn ScalarType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ScalarTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
-} derive(Eq, @debug.Debug)
+}
 pub fn ScalarTypeExtension::equal(Self, Self) -> Bool
 pub fn ScalarTypeExtension::not_equal(Self, Self) -> Bool
 pub fn ScalarTypeExtension::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SchemaDefinition {
   SchemaDef(SchemaDefinitionData)
   TypeDef(TypeDefinition)
   TypeExt(TypeExtension)
   DirectiveDef(DirectiveDefinition)
-} derive(Eq, @debug.Debug)
+}
 pub fn SchemaDefinition::equal(Self, Self) -> Bool
 pub fn SchemaDefinition::not_equal(Self, Self) -> Bool
 pub fn SchemaDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SchemaDefinitionData {
   position : Pos
   directives : Array[Directive]
   query : String?
   mutation : String?
   subscription : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn SchemaDefinitionData::equal(Self, Self) -> Bool
 pub fn SchemaDefinitionData::not_equal(Self, Self) -> Bool
 pub fn SchemaDefinitionData::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SchemaDocument {
   definitions : Array[SchemaDefinition]
-} derive(Eq, @debug.Debug)
+}
 pub fn SchemaDocument::equal(Self, Self) -> Bool
 pub fn SchemaDocument::format(Self, style? : Style) -> String
 pub fn SchemaDocument::not_equal(Self, Self) -> Bool
@@ -355,6 +386,7 @@ pub fn SchemaDocument::to_repr(Self) -> @debug.Repr
 pub fn SchemaDocument::to_string(Self) -> String
 pub impl Show for SchemaDocument
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SchemaField {
   position : Pos
   description : String?
@@ -362,32 +394,35 @@ pub(all) struct SchemaField {
   arguments : Array[InputValue]
   field_type : GqlType
   directives : Array[Directive]
-} derive(Eq, @debug.Debug)
+}
 pub fn SchemaField::equal(Self, Self) -> Bool
 pub fn SchemaField::not_equal(Self, Self) -> Bool
 pub fn SchemaField::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Selection {
   FieldSelection(Field)
   FragmentSpreadSelection(FragmentSpread)
   InlineFragmentSelection(InlineFragment)
-} derive(Eq, @debug.Debug)
+}
 pub fn Selection::equal(Self, Self) -> Bool
 pub fn Selection::not_equal(Self, Self) -> Bool
 pub fn Selection::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SelectionSet {
   span : (Pos, Pos)
   items : Array[Selection]
-} derive(Eq, @debug.Debug)
+}
 pub fn SelectionSet::equal(Self, Self) -> Bool
 pub fn SelectionSet::not_equal(Self, Self) -> Bool
 pub fn SelectionSet::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Style {
   indent : Int32
   multiline_arguments : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn Style::default() -> Self
 pub fn Style::equal(Self, Self) -> Bool
 pub fn Style::not_equal(Self, Self) -> Bool
@@ -395,17 +430,19 @@ pub fn Style::to_repr(Self) -> @debug.Repr
 pub fn Style::with_indent(Self, Int32) -> Self
 pub fn Style::with_multiline_arguments(Self, Bool) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Subscription {
   position : Pos
   name : String?
   variable_definitions : Array[VariableDefinition]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, @debug.Debug)
+}
 pub fn Subscription::equal(Self, Self) -> Bool
 pub fn Subscription::not_equal(Self, Self) -> Bool
 pub fn Subscription::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Token {
   kind : TokenKind
   value : String
@@ -413,11 +450,12 @@ pub(all) struct Token {
   start_offset : Int32
   end_offset : Int32
   next_offset : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Token::equal(Self, Self) -> Bool
 pub fn Token::not_equal(Self, Self) -> Bool
 pub fn Token::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TokenKind {
   TkPunctuator
   TkName
@@ -426,7 +464,7 @@ pub(all) enum TokenKind {
   TkStringValue
   TkBlockString
   TkEof
-} derive(Eq, @debug.Debug)
+}
 pub fn TokenKind::equal(Self, Self) -> Bool
 pub fn TokenKind::not_equal(Self, Self) -> Bool
 pub fn TokenKind::output(Self, &Logger) -> Unit
@@ -434,13 +472,15 @@ pub fn TokenKind::to_repr(Self) -> @debug.Repr
 pub fn TokenKind::to_string(Self) -> String
 pub impl Show for TokenKind
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TypeCondition {
   On(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeCondition::equal(Self, Self) -> Bool
 pub fn TypeCondition::not_equal(Self, Self) -> Bool
 pub fn TypeCondition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TypeDefinition {
   ScalarTypeDef(ScalarType)
   ObjectTypeDef(ObjectType)
@@ -448,11 +488,12 @@ pub(all) enum TypeDefinition {
   UnionTypeDef(UnionType)
   EnumTypeDef(EnumType)
   InputObjectTypeDef(InputObjectType)
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeDefinition::equal(Self, Self) -> Bool
 pub fn TypeDefinition::not_equal(Self, Self) -> Bool
 pub fn TypeDefinition::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TypeExtension {
   ScalarTypeExt(ScalarTypeExtension)
   ObjectTypeExt(ObjectTypeExtension)
@@ -460,32 +501,35 @@ pub(all) enum TypeExtension {
   UnionTypeExt(UnionTypeExtension)
   EnumTypeExt(EnumTypeExtension)
   InputObjectTypeExt(InputObjectTypeExtension)
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeExtension::equal(Self, Self) -> Bool
 pub fn TypeExtension::not_equal(Self, Self) -> Bool
 pub fn TypeExtension::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct UnionType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
   types : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn UnionType::equal(Self, Self) -> Bool
 pub fn UnionType::not_equal(Self, Self) -> Bool
 pub fn UnionType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct UnionTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
   types : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn UnionTypeExtension::equal(Self, Self) -> Bool
 pub fn UnionTypeExtension::not_equal(Self, Self) -> Bool
 pub fn UnionTypeExtension::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Value {
   Variable(String)
   IntValue(Number)
@@ -496,17 +540,18 @@ pub(all) enum Value {
   EnumValue(String)
   ListValue(Array[Value])
   ObjectValue(Array[(String, Value)])
-} derive(Eq, @debug.Debug)
+}
 pub fn Value::equal(Self, Self) -> Bool
 pub fn Value::not_equal(Self, Self) -> Bool
 pub fn Value::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct VariableDefinition {
   position : Pos
   name : String
   var_type : GqlType
   default_value : Value?
-} derive(Eq, @debug.Debug)
+}
 pub fn VariableDefinition::equal(Self, Self) -> Bool
 pub fn VariableDefinition::not_equal(Self, Self) -> Bool
 pub fn VariableDefinition::to_repr(Self) -> @debug.Repr

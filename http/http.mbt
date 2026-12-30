@@ -5,12 +5,13 @@
 /// enables a small browser endpoint when present. `websocket_path` enables
 /// websocket subscription handling when present. `max_body_bytes` rejects large
 /// POST bodies before JSON parsing or execution.
+#derive(Eq, Debug)
 pub(all) struct HttpConfig {
   graphql_path : String
   graphiql_path : String?
   websocket_path : String?
   max_body_bytes : Int32?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Default HTTP configuration.
@@ -27,12 +28,13 @@ pub fn HttpConfig::default() -> HttpConfig {
 /// Transport response returned by `handle_request`.
 ///
 /// This type keeps request handling testable without needing a live socket.
+#derive(Eq, Debug)
 pub(all) struct HttpResponse {
   status_code : Int32
   reason : String
   headers : Map[String, String]
   body : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// Serve GraphQL requests on an async HTTP server until the server is closed.
@@ -43,17 +45,17 @@ pub(all) struct HttpResponse {
 pub async fn[Ctx] serve(
   server : @async_http.Server,
   schema : @graphql.ExecutableSchema[Ctx],
-  context : async (@async_http.Request) -> Ctx,
+  context : async (@async_http.RequestHeader) -> Ctx,
   config? : HttpConfig,
 ) -> Unit {
-  let _bound_addr : @socket.Addr = server.addr
+  let _bound_addr : @socket.Addr = server.local_addr()
   let config = config.unwrap_or(HttpConfig::default())
-  server.run_forever((request, body, conn) => {
+  server.run_forever((request, conn) => {
     if is_websocket_request(request, config) {
       serve_ws(schema, request, conn, context(request))
       return
     }
-    let body_text = body.read_all().text()
+    let body_text = conn.text.read_all()
     let ctx = context(request)
     let response = handle_request(schema, request, body_text, ctx, config~)
     let headers : @async_http.Headers = Map([])
@@ -65,7 +67,7 @@ pub async fn[Ctx] serve(
       response.reason,
       extra_headers=headers,
     )
-    conn.write(response.body)
+    conn.text.write(response.body)
     conn.end_response()
   })
 }
@@ -78,7 +80,7 @@ pub async fn[Ctx] serve(
 /// responses for routing or media-type failures.
 pub async fn[Ctx] handle_request(
   schema : @graphql.ExecutableSchema[Ctx],
-  request : @async_http.Request,
+  request : @async_http.RequestHeader,
   body : String,
   context : Ctx,
   config? : HttpConfig,
@@ -114,7 +116,7 @@ pub async fn[Ctx] handle_request(
 ///|
 async fn[Ctx] handle_get(
   schema : @graphql.ExecutableSchema[Ctx],
-  request : @async_http.Request,
+  request : @async_http.RequestHeader,
   context : Ctx,
 ) -> HttpResponse {
   match request_from_query_string(request.query_string()) {
@@ -140,7 +142,7 @@ async fn[Ctx] handle_get(
 ///|
 async fn[Ctx] handle_post(
   schema : @graphql.ExecutableSchema[Ctx],
-  request : @async_http.Request,
+  request : @async_http.RequestHeader,
   body : String,
   context : Ctx,
   config : HttpConfig,
@@ -245,7 +247,7 @@ async fn[Ctx] handle_post(
 /// and the legacy `start`/`stop` message names.
 async fn[Ctx] serve_ws(
   schema : @graphql.ExecutableSchema[Ctx],
-  request : @async_http.Request,
+  request : @async_http.RequestHeader,
   conn : @async_http.ServerConnection,
   context : Ctx,
 ) -> Unit {
@@ -258,7 +260,7 @@ async fn[Ctx] serve_ws(
       let message = ws.recv()
       match message.kind {
         Text => {
-          let text = message.read_all().text()
+          let text = message.text.read_all()
           let keep_open = handle_ws_message(
             schema, ws, text, context, group, tasks,
           )
@@ -292,7 +294,7 @@ async fn[Ctx] handle_ws_message(
   ws : @websocket.Conn,
   text : String,
   context : Ctx,
-  group : @async.TaskGroup[Unit],
+  group : @async.TaskGroup,
   tasks : Map[String, @async.Task[Unit]],
 ) -> Bool {
   let json = try @json.parse(text) catch {
@@ -583,8 +585,8 @@ fn hex_value(code : Int32) -> Int32 {
 }
 
 ///|
-fn @async_http.Request::path_without_query(
-  self : @async_http.Request,
+fn @async_http.RequestHeader::path_without_query(
+  self : @async_http.RequestHeader,
 ) -> String {
   match self.path.split_once("?") {
     Some((path, _)) => path.to_owned()
@@ -593,7 +595,9 @@ fn @async_http.Request::path_without_query(
 }
 
 ///|
-fn @async_http.Request::query_string(self : @async_http.Request) -> String {
+fn @async_http.RequestHeader::query_string(
+  self : @async_http.RequestHeader,
+) -> String {
   match self.path.split_once("?") {
     Some((_, query)) => query.to_owned()
     None => ""
@@ -607,7 +611,7 @@ fn header(headers : @async_http.Headers, name : String) -> String? {
 
 ///|
 fn is_websocket_request(
-  request : @async_http.Request,
+  request : @async_http.RequestHeader,
   config : HttpConfig,
 ) -> Bool {
   match config.websocket_path {
