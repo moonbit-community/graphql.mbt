@@ -1,58 +1,62 @@
 ///|
 /// Shape of the JSON introspection payload returned by `introspect`.
+#derive(Eq, Debug)
 pub(all) enum IntrospectionFormat {
   /// Full schema metadata for types, fields, inputs, unions, enums, and
   /// directives.
   Full
   /// Compact metadata containing type names and the query root only.
   TypeNamesOnly
-} derive(Eq, Debug)
+}
 
 ///|
 /// Runtime description of a directive available in a compiled schema.
+#derive(Eq, Debug)
 pub(all) struct DirectiveSpec {
   name : String
   arguments : Array[@parser.InputValue]
   locations : Array[String]
   repeatable : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 /// Runtime field definition compiled from SDL.
 ///
 /// The executor uses `arguments` for coercion, `field_type` for completion and
 /// non-null bubbling, and `directives` for schema metadata.
+#derive(Eq, Debug)
 pub(all) struct FieldDef {
   name : String
   arguments : Array[@parser.InputValue]
   field_type : @parser.GqlType
   directives : Array[@parser.Directive]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Runtime type definition compiled from GraphQL SDL.
 ///
 /// Input and output definitions are stored together because validation and
 /// introspection need to traverse the complete schema registry.
+#derive(Eq, Debug)
 pub(all) enum TypeDef {
   ScalarDef(String?)
   ObjectDef(
     description~ : String?,
     fields~ : Map[String, FieldDef],
-    interfaces~ : Array[String]
+    interfaces~ : Array[String],
   )
   InterfaceDef(
     description~ : String?,
     fields~ : Map[String, FieldDef],
-    interfaces~ : Array[String]
+    interfaces~ : Array[String],
   )
   UnionDef(description~ : String?, members~ : Array[String])
   EnumDef(description~ : String?, values~ : Array[String])
   InputObjectDef(
     description~ : String?,
-    fields~ : Map[String, @parser.InputValue]
+    fields~ : Map[String, @parser.InputValue],
   )
-} derive(Eq, Debug)
+}
 
 ///|
 /// Return true for scalar and enum output types.
@@ -87,10 +91,11 @@ pub fn TypeDef::fields(self : TypeDef) -> Map[String, FieldDef]? {
 /// The registry stores user SDL definitions plus built-in scalars and
 /// directives. Public lookup helpers keep validators, executors, and tools from
 /// depending on map internals.
+#derive(Eq, Debug)
 pub(all) struct TypeRegistry {
   types : Map[String, TypeDef]
   directives : Map[String, DirectiveSpec]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Look up a compiled type by name.
@@ -120,9 +125,10 @@ pub fn TypeRegistry::field(
 
 ///|
 /// Validation toggles captured in an executable schema.
+#derive(Eq, Debug)
 pub(all) struct ValidationConfig {
   disable_introspection : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 /// Default validation configuration.
@@ -135,13 +141,14 @@ pub fn ValidationConfig::default() -> ValidationConfig {
 ///
 /// `response_key` includes aliases, `path` points to the response position, and
 /// `source` carries the parent value being completed.
+#derive(Eq, Debug)
 pub(all) struct ResolveInfo {
   type_name : String
   field_name : String
   response_key : String
   path : Array[PathSegment]
   source : GqlValue
-} derive(Eq, Debug)
+}
 
 ///|
 /// Async field resolver signature used by `SchemaBuilder::resolve`.

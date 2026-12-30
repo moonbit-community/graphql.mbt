@@ -1,17 +1,19 @@
 ///|
 /// 1-based source position in a GraphQL document.
+#derive(Eq, Debug)
 pub(all) struct Pos {
   line : Int32
   column : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 /// Error raised by tokenizer, query parser, and schema parser.
 ///
 /// Each parse error carries the source position where parsing failed.
+#derive(Eq)
 pub(all) suberror ParseError {
   GraphQLParseError(String, Pos)
-} derive(Eq)
+}
 
 ///|
 /// Render a parse error with line and column context.
@@ -37,9 +39,10 @@ fn[T] parse_error(message : String, position : Pos) -> T raise ParseError {
 ///
 /// GraphQL integer literals are parsed as `Int64` so tooling can preserve the
 /// full accepted input range before application-level coercion.
+#derive(Eq, Debug)
 pub(all) struct Number {
   value : Int64
-} derive(Eq, Debug)
+}
 
 ///|
 /// Return the parsed integer literal as `Int64`.
@@ -49,17 +52,19 @@ pub fn Number::as_int64(self : Number) -> Int64 {
 
 ///|
 /// GraphQL type reference used by variable, field, and input definitions.
+#derive(Eq, Debug)
 pub(all) enum GqlType {
   NamedType(String)
   ListType(GqlType)
   NonNullType(GqlType)
-} derive(Eq, Debug)
+}
 
 ///|
 /// GraphQL literal or variable value.
 ///
 /// This representation preserves GraphQL-specific distinctions such as enum
 /// values versus strings and variables versus their eventual runtime values.
+#derive(Eq, Debug)
 pub(all) enum Value {
   Variable(String)
   IntValue(Number)
@@ -70,105 +75,117 @@ pub(all) enum Value {
   EnumValue(String)
   ListValue(Array[Value])
   ObjectValue(Array[(String, Value)])
-} derive(Eq, Debug)
+}
 
 ///|
 /// GraphQL directive use with parsed arguments.
+#derive(Eq, Debug)
 pub(all) struct Directive {
   position : Pos
   name : String
   arguments : Array[(String, Value)]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Parsed executable GraphQL document.
+#derive(Eq, Debug)
 pub(all) struct QueryDocument {
   definitions : Array[QueryDefinition]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Top-level executable document definition.
+#derive(Eq, Debug)
 pub(all) enum QueryDefinition {
   OperationDefinition(OperationDefinition)
   FragmentDefinition(FragmentDefinition)
-} derive(Eq, Debug)
+}
 
 ///|
 /// GraphQL operation definition, including shorthand selection-set operations.
+#derive(Eq, Debug)
 pub(all) enum OperationDefinition {
   SelectionSetOperation(SelectionSet)
   QueryOperation(Query)
   MutationOperation(Mutation)
   SubscriptionOperation(Subscription)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Named fragment definition.
+#derive(Eq, Debug)
 pub(all) struct FragmentDefinition {
   position : Pos
   name : String
   type_condition : TypeCondition
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, Debug)
+}
 
 ///|
 /// Parsed `query` operation.
+#derive(Eq, Debug)
 pub(all) struct Query {
   position : Pos
   name : String?
   variable_definitions : Array[VariableDefinition]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, Debug)
+}
 
 ///|
 /// Parsed `mutation` operation.
+#derive(Eq, Debug)
 pub(all) struct Mutation {
   position : Pos
   name : String?
   variable_definitions : Array[VariableDefinition]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, Debug)
+}
 
 ///|
 /// Parsed `subscription` operation.
+#derive(Eq, Debug)
 pub(all) struct Subscription {
   position : Pos
   name : String?
   variable_definitions : Array[VariableDefinition]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, Debug)
+}
 
 ///|
 /// Non-empty selection set with start and end source positions.
+#derive(Eq, Debug)
 pub(all) struct SelectionSet {
   span : (Pos, Pos)
   items : Array[Selection]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Variable declaration from an operation definition.
+#derive(Eq, Debug)
 pub(all) struct VariableDefinition {
   position : Pos
   name : String
   var_type : GqlType
   default_value : Value?
-} derive(Eq, Debug)
+}
 
 ///|
 /// GraphQL field, fragment spread, or inline fragment selection.
+#derive(Eq, Debug)
 pub(all) enum Selection {
   FieldSelection(Field)
   FragmentSpreadSelection(FragmentSpread)
   InlineFragmentSelection(InlineFragment)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Field selection with optional alias, arguments, directives, and nested
 /// selection set.
+#derive(Eq, Debug)
 pub(all) struct Field {
   position : Pos
   field_alias : String?
@@ -176,58 +193,65 @@ pub(all) struct Field {
   arguments : Array[(String, Value)]
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, Debug)
+}
 
 ///|
 /// Reference to a named fragment.
+#derive(Eq, Debug)
 pub(all) struct FragmentSpread {
   position : Pos
   fragment_name : String
   directives : Array[Directive]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Fragment type condition.
+#derive(Eq, Debug)
 pub(all) enum TypeCondition {
   On(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Inline fragment with optional type condition.
+#derive(Eq, Debug)
 pub(all) struct InlineFragment {
   position : Pos
   type_condition : TypeCondition?
   directives : Array[Directive]
   selection_set : SelectionSet
-} derive(Eq, Debug)
+}
 
 ///|
 /// Parsed GraphQL schema document.
+#derive(Eq, Debug)
 pub(all) struct SchemaDocument {
   definitions : Array[SchemaDefinition]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Top-level SDL definition.
+#derive(Eq, Debug)
 pub(all) enum SchemaDefinition {
   SchemaDef(SchemaDefinitionData)
   TypeDef(TypeDefinition)
   TypeExt(TypeExtension)
   DirectiveDef(DirectiveDefinition)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicit `schema { ... }` root operation mapping.
+#derive(Eq, Debug)
 pub(all) struct SchemaDefinitionData {
   position : Pos
   directives : Array[Directive]
   query : String?
   mutation : String?
   subscription : String?
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL type definition.
+#derive(Eq, Debug)
 pub(all) enum TypeDefinition {
   ScalarTypeDef(ScalarType)
   ObjectTypeDef(ObjectType)
@@ -235,10 +259,11 @@ pub(all) enum TypeDefinition {
   UnionTypeDef(UnionType)
   EnumTypeDef(EnumType)
   InputObjectTypeDef(InputObjectType)
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL type extension.
+#derive(Eq, Debug)
 pub(all) enum TypeExtension {
   ScalarTypeExt(ScalarTypeExtension)
   ObjectTypeExt(ObjectTypeExtension)
@@ -246,27 +271,30 @@ pub(all) enum TypeExtension {
   UnionTypeExt(UnionTypeExtension)
   EnumTypeExt(EnumTypeExtension)
   InputObjectTypeExt(InputObjectTypeExtension)
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL scalar type definition.
+#derive(Eq, Debug)
 pub(all) struct ScalarType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL scalar type extension.
+#derive(Eq, Debug)
 pub(all) struct ScalarTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL object type definition.
+#derive(Eq, Debug)
 pub(all) struct ObjectType {
   position : Pos
   description : String?
@@ -274,20 +302,22 @@ pub(all) struct ObjectType {
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL object type extension.
+#derive(Eq, Debug)
 pub(all) struct ObjectTypeExtension {
   position : Pos
   name : String
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL object or interface field definition.
+#derive(Eq, Debug)
 pub(all) struct SchemaField {
   position : Pos
   description : String?
@@ -295,10 +325,11 @@ pub(all) struct SchemaField {
   arguments : Array[InputValue]
   field_type : GqlType
   directives : Array[Directive]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL input field or argument definition.
+#derive(Eq, Debug)
 pub(all) struct InputValue {
   position : Pos
   description : String?
@@ -306,10 +337,11 @@ pub(all) struct InputValue {
   value_type : GqlType
   default_value : Value?
   directives : Array[Directive]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL interface type definition.
+#derive(Eq, Debug)
 pub(all) struct InterfaceType {
   position : Pos
   description : String?
@@ -317,86 +349,95 @@ pub(all) struct InterfaceType {
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL interface type extension.
+#derive(Eq, Debug)
 pub(all) struct InterfaceTypeExtension {
   position : Pos
   name : String
   implements_interfaces : Array[String]
   directives : Array[Directive]
   fields : Array[SchemaField]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL union type definition.
+#derive(Eq, Debug)
 pub(all) struct UnionType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
   types : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL union type extension.
+#derive(Eq, Debug)
 pub(all) struct UnionTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
   types : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL enum type definition.
+#derive(Eq, Debug)
 pub(all) struct EnumType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
   values : Array[EnumValue]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL enum value definition.
+#derive(Eq, Debug)
 pub(all) struct EnumValue {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL enum type extension.
+#derive(Eq, Debug)
 pub(all) struct EnumTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
   values : Array[EnumValue]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL input object type definition.
+#derive(Eq, Debug)
 pub(all) struct InputObjectType {
   position : Pos
   description : String?
   name : String
   directives : Array[Directive]
   fields : Array[InputValue]
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL input object type extension.
+#derive(Eq, Debug)
 pub(all) struct InputObjectTypeExtension {
   position : Pos
   name : String
   directives : Array[Directive]
   fields : Array[InputValue]
-} derive(Eq, Debug)
+}
 
 ///|
 /// GraphQL directive location.
+#derive(Eq, Debug)
 pub(all) enum DirectiveLocation {
   LocationQuery
   LocationMutation
@@ -417,10 +458,11 @@ pub(all) enum DirectiveLocation {
   LocationInputObject
   LocationInputFieldDefinition
   LocationVariableDefinition
-} derive(Eq, Debug)
+}
 
 ///|
 /// SDL directive definition.
+#derive(Eq, Debug)
 pub(all) struct DirectiveDefinition {
   position : Pos
   description : String?
@@ -428,7 +470,7 @@ pub(all) struct DirectiveDefinition {
   arguments : Array[InputValue]
   repeatable : Bool
   locations : Array[DirectiveLocation]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Return the canonical GraphQL spec name for a directive location.
@@ -519,10 +561,11 @@ fn parse_directive_location(
 
 ///|
 /// Pretty-printer options for parsed query and schema documents.
+#derive(Eq, Debug)
 pub(all) struct Style {
   indent : Int32
   multiline_arguments : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 /// Default formatting style: two-space indentation and inline arguments.

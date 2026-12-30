@@ -32,10 +32,11 @@ pub async fn[Ctx] execute(
 
 ///|
 /// HTTP-oriented execution result containing status code and GraphQL response.
+#derive(Eq, Debug)
 pub(all) struct ExecutionHttpResult {
   status_code : Int32
   response : GraphQLResponse
-} derive(Eq, Debug)
+}
 
 ///|
 /// Execute a GraphQL request with parser, validator, variable coercion, resolver

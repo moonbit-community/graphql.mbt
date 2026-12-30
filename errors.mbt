@@ -3,9 +3,10 @@
 ///
 /// Schema errors cover duplicate definitions, missing root types, invalid
 /// directive uses, and references to unknown input or output types.
+#derive(Eq, Debug)
 pub(all) suberror SchemaError {
   SchemaError(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Render a schema error with a stable GraphQL-oriented prefix.
@@ -28,9 +29,10 @@ fn[T] schema_error(message : String) -> T raise SchemaError {
 ///|
 /// Error raised when literal, variable, or resolver argument values cannot be
 /// coerced to the expected GraphQL input type.
+#derive(Eq, Debug)
 pub(all) suberror CoercionError {
   CoercionError(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Render a coercion error with a stable GraphQL-oriented prefix.
@@ -55,9 +57,10 @@ fn[T] coercion_error(message : String) -> T raise CoercionError {
 ///
 /// Validation runs before resolver execution and reports issues such as unknown
 /// fields, invalid fragments, unused variables, and directive misuse.
+#derive(Eq, Debug)
 pub(all) suberror ValidationError {
   ValidationError(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Render a validation error with a stable GraphQL-oriented prefix.
@@ -82,9 +85,10 @@ fn[T] validation_error(message : String) -> T raise ValidationError {
 ///
 /// Resolver exceptions are captured as GraphQL response errors; this error type
 /// is available for executor helpers that need to raise explicitly.
+#derive(Eq, Debug)
 pub(all) suberror ExecutionError {
   ExecutionError(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Render an execution error with a stable GraphQL-oriented prefix.

@@ -5,9 +5,10 @@
 /// applying GraphQL defaults, and converting variables into runtime input
 /// values. Prefer `get` and `get_opt` so custom scalar and list coercion goes
 /// through the `FromGraphQL` trait.
+#derive(Eq, Debug)
 pub(all) struct Args {
   values : Map[String, InputValue]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Create an empty argument set for helpers and tests.
