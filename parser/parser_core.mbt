@@ -309,7 +309,7 @@ fn Parser::parse_default_value(self : Parser) -> Value raise ParseError {
 ///|
 fn unquote_string(source : String, position : Pos) -> String raise ParseError {
   let inner = source[1:source.length() - 1]
-  let builder = StringBuilder(size_hint=source.length())
+  let builder = StringBuilder(capacity=source.length())
   for inner = inner {
     match inner {
       ['\\', c, .. tail] => {
@@ -330,7 +330,7 @@ fn unquote_string(source : String, position : Pos) -> String raise ParseError {
             if hex.length() != 4 {
               parse_error("\\u must have 4 hexadecimal digits", position)
             }
-            let code = @string.parse_int(hex[:], base=16) catch {
+            let code = @string.parse_int(hex[:], radix=16) catch {
               _ =>
                 parse_error(
                   "\{hex} is not a valid unicode code point",
@@ -385,7 +385,7 @@ fn unquote_block_string(source : String) -> String {
   match first_non_empty_line {
     None => ""
     Some(first) => {
-      let builder = StringBuilder(size_hint=source.length())
+      let builder = StringBuilder(capacity=source.length())
       let mut first_output = true
       for idx in first..<=last_non_empty_line {
         let line = lines[idx]
