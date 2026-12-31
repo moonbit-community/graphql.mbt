@@ -8,21 +8,15 @@ fn quoted_block(input : String) -> String {
 
 ///|
 test "number from int and to int64 conversion" {
+  assert_eq(Number::{ value: (1).to_int64(), }.as_int64(), (1).to_int64())
+  assert_eq(Number::{ value: (584).to_int64(), }.as_int64(), (584).to_int64())
   assert_eq(
-    Number::{ value: Int64::from_int(1), }.as_int64(),
-    Int64::from_int(1),
+    Number::{ value: (-2147483648).to_int64(), }.as_int64(),
+    (-2147483648).to_int64(),
   )
   assert_eq(
-    Number::{ value: Int64::from_int(584), }.as_int64(),
-    Int64::from_int(584),
-  )
-  assert_eq(
-    Number::{ value: Int64::from_int(-2147483648), }.as_int64(),
-    Int64::from_int(-2147483648),
-  )
-  assert_eq(
-    Number::{ value: Int64::from_int(2147483647), }.as_int64(),
-    Int64::from_int(2147483647),
+    Number::{ value: (2147483647).to_int64(), }.as_int64(),
+    (2147483647).to_int64(),
   )
 }
 

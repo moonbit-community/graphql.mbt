@@ -7,7 +7,7 @@ priv struct Formatter {
 
 ///|
 fn Formatter::new(style : Style) -> Formatter {
-  { buf: StringBuilder(size_hint=1024), style, indent: 0, }
+  { buf: StringBuilder(capacity=1024), style, indent: 0, }
 }
 
 ///|

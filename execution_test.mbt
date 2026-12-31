@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 suberror ResolverFailure {
   ResolverFailure(String)
-} derive(Debug)
+}
 
 ///|
 fn luke() -> @graphql.GqlValue {

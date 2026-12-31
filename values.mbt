@@ -4,6 +4,7 @@
 ///
 /// `InputEnum` preserves the distinction between enum tokens and strings while
 /// allowing later coercion against enum definitions.
+#derive(Eq, Debug)
 pub(all) enum InputValue {
   InputNull
   InputString(String)
@@ -13,7 +14,7 @@ pub(all) enum InputValue {
   InputEnum(String)
   InputList(Array[InputValue])
   InputObject(Map[String, InputValue])
-} derive(Eq, Debug)
+}
 
 ///|
 /// Convert an input value into JSON for transport or diagnostics.
@@ -74,6 +75,7 @@ pub fn InputValue::from_json(json : Json) -> InputValue {
 /// Use scalar variants for leaf fields, `GqlObject` for object-like values, and
 /// `GqlTypedObject` when interface or union completion needs an explicit
 /// runtime type.
+#derive(Eq, Debug)
 pub(all) enum GqlValue {
   GqlNull
   GqlString(String)
@@ -85,7 +87,7 @@ pub(all) enum GqlValue {
   GqlList(Array[GqlValue])
   GqlObject(Map[String, GqlValue])
   GqlTypedObject(String, Map[String, GqlValue])
-} derive(Eq, Debug)
+}
 
 ///|
 /// Construct an object value from a compact field array.
@@ -290,10 +292,11 @@ fn gql_value_from_json(json : Json) -> GqlValue {
 
 ///|
 /// Segment in a GraphQL response error path.
+#derive(Eq, Debug)
 pub(all) enum PathSegment {
   PathField(String)
   PathIndex(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Convert a path segment into the JSON representation used in GraphQL errors.
@@ -306,10 +309,11 @@ pub fn PathSegment::to_json(self : PathSegment) -> Json {
 
 ///|
 /// 1-based source location used in GraphQL errors.
+#derive(Eq, Debug)
 pub(all) struct SourceLocation {
   line : Int32
   column : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 /// Convert a source location into the JSON representation used in errors.
@@ -320,11 +324,12 @@ pub fn SourceLocation::to_json(self : SourceLocation) -> Json {
 ///|
 /// GraphQL error entry with message, optional path, and optional source
 /// locations.
+#derive(Eq, Debug)
 pub(all) struct GraphQLError {
   message : String
   path : Array[PathSegment]
   locations : Array[SourceLocation]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Create a GraphQL error, defaulting absent path and locations to empty arrays.
@@ -355,11 +360,12 @@ pub fn GraphQLError::to_json(self : GraphQLError) -> Json {
 /// `query` contains the operation document, `operation_name` selects one
 /// operation from multi-operation documents, and `variables` holds JSON-style
 /// GraphQL input values keyed by variable name without the leading `$`.
+#derive(Eq, Debug)
 pub(all) struct GraphQLRequest {
   query : String
   operation_name : String?
   variables : Map[String, InputValue]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Build a request with empty variables by default.
@@ -376,10 +382,11 @@ pub fn GraphQLRequest::new(
 ///
 /// Successful field data is stored in `data`; parse, validation, coercion, and
 /// resolver failures are accumulated in `errors`.
+#derive(Eq, Debug)
 pub(all) struct GraphQLResponse {
   data : GqlValue?
   errors : Array[GraphQLError]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Create a response containing only `data`.

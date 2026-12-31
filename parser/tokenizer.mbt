@@ -1,5 +1,6 @@
 ///|
 /// Token category emitted by the GraphQL tokenizer.
+#derive(Eq, Debug)
 pub(all) enum TokenKind {
   TkPunctuator
   TkName
@@ -8,13 +9,14 @@ pub(all) enum TokenKind {
   TkStringValue
   TkBlockString
   TkEof
-} derive(Eq, Debug)
+}
 
 ///|
 /// GraphQL token with source span and the offset after ignored trivia.
 ///
 /// `start_offset` and `end_offset` cover the token itself. `next_offset` points
 /// to the next non-ignored source position after whitespace and comments.
+#derive(Eq, Debug)
 pub(all) struct Token {
   kind : TokenKind
   value : String
@@ -22,7 +24,7 @@ pub(all) struct Token {
   start_offset : Int32
   end_offset : Int32
   next_offset : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 /// Tokenizer state.

@@ -53,18 +53,32 @@ fn subscription_schema() -> @graphql.ExecutableSchema[Unit] raise @graphql.Schem
 }
 
 ///|
-fn request(
+async fn request(
   meth : @async_http.RequestMethod,
   path : String,
   content_type? : String,
-) -> @async_http.Request {
-  let headers : @async_http.Headers = Map([])
-  match content_type {
-    Some(value) =>
-      headers[@async_http.CaseInsensitiveString("content-type")] = value
-    None => ()
-  }
-  { meth, path, headers, }
+) -> @async_http.RequestHeader {
+  let server = @socket.TcpServer(@socket.Addr::parse("127.0.0.1:0"))
+  defer server.close()
+  let mut result : @async_http.RequestHeader? = None
+  @async.with_task_group(group => {
+    group.spawn_bg(() => {
+      let client = @socket.Tcp::connect(server.local_addr())
+      defer client.close()
+      let writer = @io.Utf8Writer(client)
+      writer.write("\{meth} \{path} HTTP/1.1\r\nHost: localhost\r\n")
+      match content_type {
+        Some(value) => writer.write("content-type: \{value}\r\n")
+        None => ()
+      }
+      writer.write("\r\n")
+    })
+    let accepted = server.accept()
+    let conn = @async_http.ServerConnection(accepted)
+    defer conn.close()
+    result = Some(conn.read_request())
+  })
+  result.unwrap()
 }
 
 ///|
@@ -172,19 +186,19 @@ async test "websocket graphql transport subscription" {
       )
     })
     @async.sleep(50)
-    let url = "ws://127.0.0.1:\{server.addr.port()}/graphql"
+    let url = "ws://127.0.0.1:\{server.local_addr().port}/graphql"
     let ws = @websocket.Conn::connect(url)
     defer ws.close()
     ws.send_text("{\"type\":\"connection_init\"}")
-    let ack = ws.recv().read_all().text()
+    let ack = ws.recv().text.read_all()
     assert_true(ack.contains("\"connection_ack\""))
     ws.send_text(
       "{\"id\":\"1\",\"type\":\"subscribe\",\"payload\":{\"query\":\"subscription { count }\"}}",
     )
-    let next = ws.recv().read_all().text()
+    let next = ws.recv().text.read_all()
     assert_true(next.contains("\"next\""))
     assert_true(next.contains("\"count\":1"))
-    let complete = ws.recv().read_all().text()
+    let complete = ws.recv().text.read_all()
     assert_true(complete.contains("\"complete\""))
     ws.send_text("{\"type\":\"connection_terminate\"}")
   })

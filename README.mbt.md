@@ -4,7 +4,7 @@ GraphQL parser, validator, executor, subscription runtime, and small HTTP
 adapter for MoonBit. The root package focuses on building executable schemas
 from SDL and running GraphQL requests; the `parser` package exposes the AST,
 tokenizer, parser, formatter, and minifier for tooling; the `http` package wires
-an executable schema into `moonbitlang/async/http`.
+an executable schema into `moonbitlang/core/async/http`.
 
 ## Packages
 

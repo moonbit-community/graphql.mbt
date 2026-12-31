@@ -1,10 +1,11 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/graphql"
 
 import {
   "moonbit-community/graphql/parser",
-  "moonbitlang/async/aqueue",
+  "moonbitlang/core/async/aqueue",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -12,16 +13,17 @@ pub async fn[Ctx] execute(ExecutableSchema[Ctx], GraphQLRequest, Ctx) -> GraphQL
 
 pub async fn[Ctx] execute_with_status(ExecutableSchema[Ctx], GraphQLRequest, Ctx) -> ExecutionHttpResult
 
-pub fn[Ctx] introspect(ExecutableSchema[Ctx], format? : IntrospectionFormat) -> Json
+pub fn[Ctx] introspect(ExecutableSchema[Ctx], format? : IntrospectionFormat) -> @json.Json
 
 pub async fn[Ctx] start_subscription(ExecutableSchema[Ctx], GraphQLRequest, Ctx) -> Result[SubscriptionStream, GraphQLResponse]
 
 pub fn[Ctx] validate(ExecutableSchema[Ctx], GraphQLRequest) -> Array[GraphQLError]
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror CoercionError {
   CoercionError(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn CoercionError::equal(Self, Self) -> Bool
 pub fn CoercionError::not_equal(Self, Self) -> Bool
 pub fn CoercionError::output(Self, &Logger) -> Unit
@@ -29,9 +31,10 @@ pub fn CoercionError::to_repr(Self) -> @debug.Repr
 pub fn CoercionError::to_string(Self) -> String
 pub impl Show for CoercionError
 
+#derive(Eq, @debug.Debug)
 pub(all) suberror ExecutionError {
   ExecutionError(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn ExecutionError::equal(Self, Self) -> Bool
 pub fn ExecutionError::not_equal(Self, Self) -> Bool
 pub fn ExecutionError::output(Self, &Logger) -> Unit
@@ -39,9 +42,10 @@ pub fn ExecutionError::to_repr(Self) -> @debug.Repr
 pub fn ExecutionError::to_string(Self) -> String
 pub impl Show for ExecutionError
 
+#derive(Eq, @debug.Debug)
 pub(all) suberror SchemaError {
   SchemaError(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn SchemaError::equal(Self, Self) -> Bool
 pub fn SchemaError::not_equal(Self, Self) -> Bool
 pub fn SchemaError::output(Self, &Logger) -> Unit
@@ -49,9 +53,10 @@ pub fn SchemaError::to_repr(Self) -> @debug.Repr
 pub fn SchemaError::to_string(Self) -> String
 pub impl Show for SchemaError
 
+#derive(Eq, @debug.Debug)
 pub(all) suberror ValidationError {
   ValidationError(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn ValidationError::equal(Self, Self) -> Bool
 pub fn ValidationError::not_equal(Self, Self) -> Bool
 pub fn ValidationError::output(Self, &Logger) -> Unit
@@ -60,9 +65,10 @@ pub fn ValidationError::to_string(Self) -> String
 pub impl Show for ValidationError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct Args {
   values : Map[String, InputValue]
-} derive(Eq, @debug.Debug)
+}
 pub fn Args::contains(Self, String) -> Bool
 pub fn Args::empty() -> Self
 pub fn Args::equal(Self, Self) -> Bool
@@ -72,12 +78,13 @@ pub fn Args::not_equal(Self, Self) -> Bool
 pub fn Args::to_map(Self) -> Map[String, InputValue]
 pub fn Args::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DirectiveSpec {
   name : String
   arguments : Array[@parser.InputValue]
   locations : Array[String]
   repeatable : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn DirectiveSpec::equal(Self, Self) -> Bool
 pub fn DirectiveSpec::not_equal(Self, Self) -> Bool
 pub fn DirectiveSpec::to_repr(Self) -> @debug.Repr
@@ -95,24 +102,27 @@ pub(all) struct ExecutableSchema[Ctx] {
 pub fn[Ctx] ExecutableSchema::query_type(Self[Ctx]) -> String
 pub fn[Ctx] ExecutableSchema::type_names(Self[Ctx]) -> Array[String]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ExecutionHttpResult {
   status_code : Int32
   response : GraphQLResponse
-} derive(Eq, @debug.Debug)
+}
 pub fn ExecutionHttpResult::equal(Self, Self) -> Bool
 pub fn ExecutionHttpResult::not_equal(Self, Self) -> Bool
 pub fn ExecutionHttpResult::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FieldDef {
   name : String
   arguments : Array[@parser.InputValue]
   field_type : @parser.GqlType
   directives : Array[@parser.Directive]
-} derive(Eq, @debug.Debug)
+}
 pub fn FieldDef::equal(Self, Self) -> Bool
 pub fn FieldDef::not_equal(Self, Self) -> Bool
 pub fn FieldDef::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum GqlValue {
   GqlNull
   GqlString(String)
@@ -124,48 +134,52 @@ pub(all) enum GqlValue {
   GqlList(Array[GqlValue])
   GqlObject(Map[String, GqlValue])
   GqlTypedObject(String, Map[String, GqlValue])
-} derive(Eq, @debug.Debug)
+}
 pub fn GqlValue::equal(Self, Self) -> Bool
 pub fn GqlValue::field(Self, String) -> Self?
 pub fn GqlValue::not_equal(Self, Self) -> Bool
 pub fn GqlValue::object(ArrayView[(String, Self)]) -> Self
 pub fn GqlValue::runtime_type(Self, fallback~ : String) -> String
-pub fn GqlValue::to_json(Self) -> Json
+pub fn GqlValue::to_json(Self) -> @json.Json
 pub fn GqlValue::to_repr(Self) -> @debug.Repr
 pub fn GqlValue::typed_object(String, ArrayView[(String, Self)]) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct GraphQLError {
   message : String
   path : Array[PathSegment]
   locations : Array[SourceLocation]
-} derive(Eq, @debug.Debug)
+}
 pub fn GraphQLError::equal(Self, Self) -> Bool
 pub fn GraphQLError::new(String, path? : Array[PathSegment], locations? : Array[SourceLocation]) -> Self
 pub fn GraphQLError::not_equal(Self, Self) -> Bool
-pub fn GraphQLError::to_json(Self) -> Json
+pub fn GraphQLError::to_json(Self) -> @json.Json
 pub fn GraphQLError::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct GraphQLRequest {
   query : String
   operation_name : String?
   variables : Map[String, InputValue]
-} derive(Eq, @debug.Debug)
+}
 pub fn GraphQLRequest::equal(Self, Self) -> Bool
 pub fn GraphQLRequest::new(String, operation_name? : String, variables? : Map[String, InputValue]) -> Self
 pub fn GraphQLRequest::not_equal(Self, Self) -> Bool
 pub fn GraphQLRequest::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct GraphQLResponse {
   data : GqlValue?
   errors : Array[GraphQLError]
-} derive(Eq, @debug.Debug)
+}
 pub fn GraphQLResponse::data(GqlValue) -> Self
 pub fn GraphQLResponse::equal(Self, Self) -> Bool
 pub fn GraphQLResponse::error(String) -> Self
 pub fn GraphQLResponse::not_equal(Self, Self) -> Bool
-pub fn GraphQLResponse::to_json(Self) -> Json
+pub fn GraphQLResponse::to_json(Self) -> @json.Json
 pub fn GraphQLResponse::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum InputValue {
   InputNull
   InputString(String)
@@ -175,37 +189,40 @@ pub(all) enum InputValue {
   InputEnum(String)
   InputList(Array[InputValue])
   InputObject(Map[String, InputValue])
-} derive(Eq, @debug.Debug)
+}
 pub fn InputValue::equal(Self, Self) -> Bool
-pub fn InputValue::from_json(Json) -> Self
+pub fn InputValue::from_json(@json.Json) -> Self
 pub fn InputValue::not_equal(Self, Self) -> Bool
-pub fn InputValue::to_json(Self) -> Json
+pub fn InputValue::to_json(Self) -> @json.Json
 pub fn InputValue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum IntrospectionFormat {
   Full
   TypeNamesOnly
-} derive(Eq, @debug.Debug)
+}
 pub fn IntrospectionFormat::equal(Self, Self) -> Bool
 pub fn IntrospectionFormat::not_equal(Self, Self) -> Bool
 pub fn IntrospectionFormat::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PathSegment {
   PathField(String)
   PathIndex(Int32)
-} derive(Eq, @debug.Debug)
+}
 pub fn PathSegment::equal(Self, Self) -> Bool
 pub fn PathSegment::not_equal(Self, Self) -> Bool
-pub fn PathSegment::to_json(Self) -> Json
+pub fn PathSegment::to_json(Self) -> @json.Json
 pub fn PathSegment::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ResolveInfo {
   type_name : String
   field_name : String
   response_key : String
   path : Array[PathSegment]
   source : GqlValue
-} derive(Eq, @debug.Debug)
+}
 pub fn ResolveInfo::equal(Self, Self) -> Bool
 pub fn ResolveInfo::not_equal(Self, Self) -> Bool
 pub fn ResolveInfo::to_repr(Self) -> @debug.Repr
@@ -227,13 +244,14 @@ pub fn[Ctx] SchemaBuilder::resolve(Self[Ctx], String, String, async (ResolveInfo
 pub fn[Ctx] SchemaBuilder::resolve_type(Self[Ctx], String, async (String, GqlValue, Ctx) -> String) -> Self[Ctx]
 pub fn[Ctx] SchemaBuilder::subscribe(Self[Ctx], String, String, async (ResolveInfo, Args, Ctx) -> SubscriptionStream) -> Self[Ctx]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SourceLocation {
   line : Int32
   column : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn SourceLocation::equal(Self, Self) -> Bool
 pub fn SourceLocation::not_equal(Self, Self) -> Bool
-pub fn SourceLocation::to_json(Self) -> Json
+pub fn SourceLocation::to_json(Self) -> @json.Json
 pub fn SourceLocation::to_repr(Self) -> @debug.Repr
 
 pub(all) struct SubscriptionStream {
@@ -244,6 +262,7 @@ pub fn SubscriptionStream::new() -> Self
 pub async fn SubscriptionStream::next(Self) -> GraphQLResponse?
 pub async fn SubscriptionStream::publish(Self, GraphQLResponse) -> Unit
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TypeDef {
   ScalarDef(String?)
   ObjectDef(description~ : String?, fields~ : Map[String, FieldDef], interfaces~ : Array[String])
@@ -251,7 +270,7 @@ pub(all) enum TypeDef {
   UnionDef(description~ : String?, members~ : Array[String])
   EnumDef(description~ : String?, values~ : Array[String])
   InputObjectDef(description~ : String?, fields~ : Map[String, @parser.InputValue])
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeDef::equal(Self, Self) -> Bool
 pub fn TypeDef::fields(Self) -> Map[String, FieldDef]?
 pub fn TypeDef::is_input(Self) -> Bool
@@ -259,10 +278,11 @@ pub fn TypeDef::is_leaf(Self) -> Bool
 pub fn TypeDef::not_equal(Self, Self) -> Bool
 pub fn TypeDef::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TypeRegistry {
   types : Map[String, TypeDef]
   directives : Map[String, DirectiveSpec]
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeRegistry::contains(Self, String) -> Bool
 pub fn TypeRegistry::equal(Self, Self) -> Bool
 pub fn TypeRegistry::field(Self, String, String) -> FieldDef?
@@ -270,9 +290,10 @@ pub fn TypeRegistry::get(Self, String) -> TypeDef?
 pub fn TypeRegistry::not_equal(Self, Self) -> Bool
 pub fn TypeRegistry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ValidationConfig {
   disable_introspection : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn ValidationConfig::default() -> Self
 pub fn ValidationConfig::equal(Self, Self) -> Bool
 pub fn ValidationConfig::not_equal(Self, Self) -> Bool
@@ -296,7 +317,7 @@ pub impl FromGraphQL for Double
 pub impl FromGraphQL for String
 pub impl[T : FromGraphQL] FromGraphQL for T?
 pub impl[T : FromGraphQL] FromGraphQL for Array[T]
-pub impl FromGraphQL for Json
+pub impl FromGraphQL for @json.Json
 
 pub(open) trait ToGraphQL {
   fn to_graphql(Self) -> GqlValue
@@ -308,4 +329,4 @@ pub impl ToGraphQL for Double
 pub impl ToGraphQL for String
 pub impl[T : ToGraphQL] ToGraphQL for T?
 pub impl[T : ToGraphQL] ToGraphQL for Array[T]
-pub impl ToGraphQL for Json
+pub impl ToGraphQL for @json.Json
